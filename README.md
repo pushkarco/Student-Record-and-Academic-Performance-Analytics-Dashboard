@@ -104,6 +104,10 @@ A student-semester result is flagged for academic support when its average marks
 
 The 15-slide presentation is included at `presentation/Unit5_Final_Project_Presentation.pptx`. Slide-by-slide presenter notes are in `docs/Final_Project_Presentation_Notes.md`.
 
+## Final Project Presentation
+
+The complete slide-by-slide presentation is available at `presentation/Final_Project_Presentation.md`. Presenter cues and the suggested live demo are in `docs/Final_Project_Presentation_Notes.md`.
+
 ## Documentation
 
 The `docs/` folder includes problem understanding, dataset description, algorithm design, flowcharts, pseudocode, analysis methodology, NumPy and Pandas implementation notes, student-system integration design, data cleaning report, EDA report, visualization report, dashboard guide, testing report, technical documentation, user manual and future enhancement plan.
