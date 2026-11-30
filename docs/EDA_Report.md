@@ -4,64 +4,63 @@
 
 ## Overall Summary
 
-- Unique students: 30
-- Cleaned student-subject-semester records: 600
-- Mean marks: 70.28%
-- Median marks: 71.00%
-- Standard deviation of marks: 15.46
-- Average attendance: 79.88%
-- Highest student-semester average: Student 22 (95.80%)
-- Best semester by average marks: Semester 3 (72.44%)
+- Unique students: 10
+- Cleaned student-subject-semester records: 150
+- Mean marks: 70.07%
+- Median marks: 69.50%
+- Standard deviation of marks: 13.29
+- Average attendance: 79.00%
+- Highest student-semester average: Student 07 (89.80%)
+- Best semester by average marks: Semester 3 (72.66%)
 
 ## Subject Averages
 
 | Subject | Average | Median | Records |
 |---|---:|---:|---:|
-| Mathematics | 71.51 | 74.00 | 120 |
-| Chemistry | 71.42 | 72.00 | 120 |
-| Data Structures | 70.67 | 71.00 | 120 |
-| Python Programming | 68.97 | 70.00 | 120 |
-| Physics | 68.83 | 69.00 | 120 |
+| Data Structures | 71.97 | 71.00 | 30 |
+| Mathematics | 70.87 | 75.00 | 30 |
+| Python Programming | 70.67 | 70.00 | 30 |
+| Physics | 68.90 | 69.00 | 30 |
+| Chemistry | 67.93 | 63.50 | 30 |
 
 ## Grade Distribution
 
 | Grade | Count |
 |---|---:|
-| A+ | 73 |
-| A | 109 |
-| B | 135 |
-| C | 118 |
-| D | 106 |
-| F | 59 |
+| A+ | 9 |
+| A | 30 |
+| B | 36 |
+| C | 37 |
+| D | 31 |
+| F | 7 |
 
 ## Attendance Bands
 
 | Attendance band | Records |
 |---|---:|
 | Below 60% | 0 |
-| 60–74% | 219 |
-| 75–89% | 212 |
-| 90–100% | 169 |
+| 60–74% | 58 |
+| 75–89% | 54 |
+| 90–100% | 38 |
 
 ## Semester Performance
 
 | Semester | Average marks | Average attendance |
 |---:|---:|---:|
-| 1 | 66.94 | 79.33 |
-| 2 | 69.89 | 79.93 |
-| 3 | 72.44 | 80.00 |
-| 4 | 71.85 | 80.27 |
+| 1 | 67.25 | 77.20 |
+| 2 | 70.29 | 80.80 |
+| 3 | 72.66 | 79.00 |
 
 ## Top Five Student-Semester Records
 
 | Student | Semester | Average marks | Average attendance | Grade |
 |---|---:|---:|---:|---|
-| Student 22 | 3 | 95.80 | 87.00 | A+ |
-| Student 13 | 2 | 94.80 | 75.50 | A+ |
-| Student 13 | 3 | 92.80 | 70.50 | A+ |
-| Student 07 | 4 | 92.80 | 85.00 | A+ |
-| Student 16 | 3 | 90.40 | 80.50 | A+ |
+| Student 07 | 3 | 89.80 | 71.50 | A |
+| Student 07 | 2 | 89.20 | 87.50 | A |
+| Student 10 | 3 | 82.60 | 77.50 | A |
+| Student 01 | 3 | 81.80 | 83.00 | A |
+| Student 07 | 1 | 81.20 | 72.00 | A |
 
 ## Academic Support Candidates
 
-20 distinct student-semester records were flagged using the documented rule (average marks below 50% or attendance below 75%).
+6 distinct student-semester records were flagged using the documented rule (average marks below 50% or attendance below 75%).
