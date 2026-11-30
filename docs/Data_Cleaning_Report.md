@@ -4,15 +4,15 @@ The raw dataset deliberately contains quality issues so the cleaning pipeline ca
 
 | Metric | Result |
 |---|---:|
-| Initial Rows | 603 |
-| Duplicate Rows Removed | 3 |
+| Initial Rows | 152 |
+| Duplicate Rows Removed | 2 |
 | Invalid Marks Set Missing | 3 |
-| Missing Marks Imputed | 9 |
+| Missing Marks Imputed | 7 |
 | Invalid Attendance Records | 0 |
-| Missing Attendance Pct Before Recalculation | 6 |
+| Missing Attendance Pct Before Recalculation | 3 |
 | Attendance Values Imputed After Recalculation | 0 |
 | Records Missing Identity Removed | 0 |
-| Final Rows | 600 |
+| Final Rows | 150 |
 | Final Missing Values | 0 |
 
 ## Cleaning Rules
