@@ -16,4 +16,10 @@
 | total_classes | Total sessions |
 | attendance_pct | Attendance percentage |
 
-`data/processed/cleaned_dataset.csv` adds a `grade` column and contains validated, deduplicated and cleaned records. Raw data intentionally includes duplicate, missing and out-of-range values so the cleaning procedure can be demonstrated.
+## Persisted Managed System
+The dashboard stores editable records separately:
+- `data/managed/student_master.csv`: student ID, name and course.
+- `data/managed/subject_catalog.csv`: the subject catalogue.
+- `data/managed/academic_records.csv`: student ID, semester, subject, marks, attended classes and total classes.
+
+The processed `data/processed/cleaned_dataset.csv` adds a derived `grade` column and contains validated, deduplicated records. Raw data intentionally includes duplicate, missing and out-of-range values so the cleaning procedure can be demonstrated. All names and IDs are synthetic.
