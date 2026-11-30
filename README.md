@@ -1,10 +1,30 @@
 # Student Record and Academic Performance Analytics Dashboard
 
-A Python academic analytics project that imports student records, cleans and analyses marks and attendance, creates statistical summaries and visualizations, and presents results in an interactive Streamlit dashboard.
+A complete Python student and academic record management system extended with a data analytics dashboard. It uses object-oriented programming, CSV persistence, NumPy, Pandas, Matplotlib, Seaborn and Streamlit.
 
-> **Dataset notice:** The included student dataset is synthetic demonstration data. It is not real institutional student information.
+> **Dataset notice:** All bundled student data are synthetic demonstration data. They are not real institutional student records.
+
+## Features
+
+### Student and Academic Record Management
+- Add, search, update and delete student records.
+- Maintain a subject catalogue.
+- Add, update and delete subject marks by student and semester.
+- Record and update attended/total class counts; attendance percentage is calculated automatically.
+- Generate downloadable student academic reports.
+- Persist student, subject, marks and attendance data in CSV files.
+
+### Analytics Dashboard
+- Total students, class average, highest overall scorer, average attendance and best-performing semester.
+- Distinct-student ranking across semesters and a separate student-semester ranking.
+- Academic support identification using documented thresholds.
+- Course, semester and subject filters; CSV upload for analysis.
+- Grade distribution, subject averages, attendance distribution and semester trends.
+- Eight charts, including all seven chart types named in the assignment and an attendance comparison chart.
+- Download filtered data and a summary report.
 
 ## Project Structure
+
 ```text
 ├── app.py
 ├── requirements.txt
@@ -12,7 +32,10 @@ A Python academic analytics project that imports student records, cleans and ana
 ├── data/
 │   ├── raw/student_dataset.csv
 │   ├── processed/cleaned_dataset.csv
-│   └── managed/student_master.csv
+│   └── managed/
+│       ├── student_master.csv
+│       ├── subject_catalog.csv
+│       └── academic_records.csv
 ├── notebooks/
 │   ├── NumPy_Analysis.ipynb
 │   └── Pandas_Analysis.ipynb
@@ -20,56 +43,67 @@ A Python academic analytics project that imports student records, cleans and ana
 │   ├── data_loader.py
 │   ├── analytics.py
 │   ├── visualizations.py
-│   └── student_records.py
-├── scripts/prepare_data.py
+│   └── student_system.py
+├── scripts/
+│   ├── prepare_data.py
+│   └── export_charts.py
 ├── reports/charts/
 ├── docs/
-├── tests/
-└── README.md
+└── tests/
 ```
 
-## Requirements
-Python 3.10 or later. Install packages:
+## Setup
+
+Python 3.10 or later. Open a terminal at the project root.
+
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Prepare the cleaned dataset
+## Prepare / Rebuild the Cleaned Dataset
+
 ```bash
 python -m scripts.prepare_data
 ```
 
-## Run the dashboard
+## Run the Dashboard
+
 ```bash
 python -m streamlit run app.py
 ```
 
-## Run tests
+On Windows, `run_dashboard.bat` installs requirements, prepares data and starts Streamlit.
+
+## Run Automated Tests
+
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Student Record Management
-The dashboard includes student master-record operations: add, search, update and delete. Student identity and course details are stored in `data/managed/student_master.csv`. Marks and attendance analytics are calculated from the imported academic dataset.
+## Regenerate Static Chart Images
 
-## Notebooks
-Open `notebooks/NumPy_Analysis.ipynb` and `notebooks/Pandas_Analysis.ipynb` in Jupyter Notebook or VS Code and run cells from top to bottom.
+```bash
+python -m scripts.export_charts
+```
+
+Eight chart PNG exports are stored in `reports/charts/`. The dashboard also regenerates charts based on active filters.
+
+## Run the Analysis Notebooks
+
+Open `notebooks/NumPy_Analysis.ipynb` and `notebooks/Pandas_Analysis.ipynb` in Jupyter or VS Code and run the cells from top to bottom.
+
+## Data Model and Cleaning Rules
+
+Each academic row represents one student's result for one subject in one semester. Exact duplicate rows are removed. Marks outside 0–100 are treated as missing and imputed using the subject median, then the global median as fallback. Missing attendance percentages are calculated from attended/total classes where possible, then remaining gaps are filled using the median. Rows missing student identity, course, semester or subject are removed. Grades are recalculated after cleaning.
+
+The grade scale is A+ (90–100), A (80–89.99), B (70–79.99), C (60–69.99), D (50–59.99), F (below 50). The assignment does not specify official grade boundaries, so this is a documented implementation assumption.
+
+A student-semester result is flagged for academic support when its average marks are below 50% **or** average attendance is below 75%. The dashboard KPI counts distinct students; the support table shows the semester-level records.
 
 ## Documentation
-The `docs/` folder includes dataset description, algorithm design, flowcharts, pseudocode, analysis methodology, NumPy and Pandas implementation notes, cleaning report, EDA report, visualization report, dashboard guide, testing report, technical documentation, user manual and future enhancement plan.
 
-## Cleaning Rules
-- Exact duplicate rows are removed.
-- Marks outside 0–100 are treated as missing.
-- Missing marks are filled with the median for that subject, then the global median if necessary.
-- Missing attendance percentages are calculated from attended/total sessions where possible; remaining missing percentages are filled with the dataset median.
-- Records missing student identity, course, semester or subject are removed.
-- Grades are recalculated from the cleaned marks.
+The `docs/` folder includes problem understanding, dataset description, algorithm design, flowcharts, pseudocode, analysis methodology, NumPy and Pandas implementation notes, student-system integration design, data cleaning report, EDA report, visualization report, dashboard guide, testing report, technical documentation, user manual and future enhancement plan.
 
-## Academic Support Rule
-A student is flagged for academic support when their student-semester average marks are below 50% **or** average attendance is below 75%. This is a project analysis rule, not an official institutional policy.
+## Privacy
 
-## Grade Scale
-A+ (90–100), A (80–89.99), B (70–79.99), C (60–69.99), D (50–59.99), F (below 50). The assignment does not specify official thresholds, so the project documents these as an implementation assumption.
-
-The included dataset has 10 synthetic students across 3 courses, 3 semesters and 5 subjects. It deliberately includes duplicate rows, missing values and invalid marks to demonstrate the cleaning workflow.
+The repository contains only synthetic sample data. Do not commit real student names, roll numbers, marks, attendance or other personally identifiable institutional records to a public repository.
