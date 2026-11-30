@@ -86,7 +86,7 @@ python -m unittest discover -s tests -v
 python -m scripts.export_charts
 ```
 
-Eight chart PNG exports are stored in `reports/charts/`. The dashboard also regenerates charts based on active filters.
+The export script generates eight PNG charts in `reports/charts/`. The prepared submission ZIP also includes the generated chart images. A fresh Git checkout can regenerate them with the command above.
 
 ## Run the Analysis Notebooks
 
