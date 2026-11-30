@@ -7,6 +7,7 @@ import streamlit as st
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from src.data_loader import load_dataset,clean_dataset
+from src.student_records import StudentRecordManager
 from src.analytics import (student_performance,subject_performance,grade_distribution,
     attendance_distribution,semester_performance,academic_support_students,dashboard_summary)
 from src.visualizations import (subject_bar,grade_pie,semester_line,marks_histogram,
@@ -89,3 +90,55 @@ st.download_button("Download Filtered Analysis CSV",filtered.to_csv(index=False)
 report_lines=["ACADEMIC PERFORMANCE SUMMARY",f"Students: {summary['total_students']}",f"Average marks: {summary['average_marks']:.2f}%",f"Highest scorer: {summary['highest_scorer']} ({summary['highest_scorer_average']:.2f}%)",f"Average attendance: {summary['average_attendance']:.2f}%",f"Best semester: {summary['best_semester']}",f"Students requiring support: {summary['support_students']}"]
 st.download_button("Download Summary Report",("\n".join(report_lines)).encode("utf-8"),"academic_performance_summary.txt","text/plain")
 st.caption("Dataset is synthetic demonstration data. Replace it with an authorised institutional dataset before operational use.")
+
+st.divider()
+st.header("Student Record Management")
+st.caption("Manage student identity and course records. Academic marks and attendance are analysed from the imported academic dataset above.")
+manager=StudentRecordManager(ROOT/"data"/"managed"/"student_master.csv",frame)
+master=manager.list_students()
+st.dataframe(master,use_container_width=True,hide_index=True)
+with st.expander("Search Student Record"):
+    search_id=st.text_input("Enter Student ID",key="search_master_student_id")
+    if st.button("Search Student",key="search_master_student_button"):
+        try:
+            found=manager.search_student(search_id)
+            st.success(f"Found: {found['student_name']} | {found['course']} | {found['student_id']}")
+        except KeyError as error:
+            st.error(str(error))
+with st.expander("Add Student Record"):
+    with st.form("add_student_record"):
+        new_id=st.text_input("Student ID")
+        new_name=st.text_input("Student Name")
+        new_course=st.text_input("Course")
+        add_clicked=st.form_submit_button("Add Student")
+    if add_clicked:
+        try:
+            manager.add_student(new_id,new_name,new_course)
+            st.success("Student record added.")
+            st.rerun()
+        except ValueError as error:
+            st.error(str(error))
+if not master.empty:
+    with st.expander("Update Student Record"):
+        selected_id=st.selectbox("Select Student ID to update",master["student_id"].astype(str).tolist())
+        current=manager.search_student(selected_id)
+        with st.form("update_student_record"):
+            updated_name=st.text_input("Student Name",value=str(current["student_name"]))
+            updated_course=st.text_input("Course",value=str(current["course"]))
+            update_clicked=st.form_submit_button("Save Changes")
+        if update_clicked:
+            try:
+                manager.update_student(selected_id,updated_name,updated_course)
+                st.success("Student record updated.")
+                st.rerun()
+            except (ValueError,KeyError) as error:
+                st.error(str(error))
+    with st.expander("Delete Student Record"):
+        delete_id=st.selectbox("Select Student ID to delete",master["student_id"].astype(str).tolist(),key="delete_student_id")
+        if st.button("Delete Selected Student",type="secondary"):
+            try:
+                manager.delete_student(delete_id)
+                st.success("Student record deleted from the master list.")
+                st.rerun()
+            except KeyError as error:
+                st.error(str(error))
