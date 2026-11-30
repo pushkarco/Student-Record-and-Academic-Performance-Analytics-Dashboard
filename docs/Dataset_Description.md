@@ -1,7 +1,7 @@
 # Dataset Description
 
 ## Source and Scope
-`data/raw/student_dataset.csv` is a synthetic academic dataset generated for demonstration and testing. It contains 30 synthetic student IDs, 3 courses, 4 semesters and 5 subjects. Each row represents one student's result in one subject in one semester.
+`data/raw/student_dataset.csv` is a synthetic academic dataset generated for demonstration and testing. It contains 10 synthetic student IDs, 3 courses, 3 semesters and 5 subjects. Each row represents one student's result in one subject in one semester.
 
 ## Fields
 | Field | Meaning |
@@ -9,7 +9,7 @@
 | student_id | Synthetic unique student identifier |
 | student_name | Synthetic display name |
 | course | Course/programme label |
-| semester | Semester number (1–4) |
+| semester | Semester number (1–3) |
 | subject | Subject name |
 | marks | Marks on a 0–100 scale |
 | classes_attended | Sessions attended |
