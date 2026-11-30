@@ -9,8 +9,9 @@ REQUIRED_COLUMNS = [
 
 
 def load_dataset(path: str | Path) -> pd.DataFrame:
-    """Load a CSV file and verify required columns are present."""
+    """Load a CSV file and validate normalized required column names."""
     frame = pd.read_csv(path)
+    frame.columns = [str(column).strip().lower() for column in frame.columns]
     missing = [column for column in REQUIRED_COLUMNS if column not in frame.columns]
     if missing:
         raise ValueError(f"Dataset is missing required columns: {', '.join(missing)}")
@@ -34,18 +35,15 @@ def clean_dataset(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 
     invalid_marks = int(((data["marks"] < 0) | (data["marks"] > 100)).sum())
     data.loc[(data["marks"] < 0) | (data["marks"] > 100), "marks"] = pd.NA
-    invalid_attendance = int(((data["classes_attended"] < 0) |
-                              (data["total_classes"] < 0) |
-                              (data["classes_attended"] > data["total_classes"])).sum())
-    invalid_sessions = ((data["classes_attended"] < 0) | (data["total_classes"] < 0) |
+    invalid_sessions = ((data["classes_attended"] < 0) | (data["total_classes"] <= 0) |
                         (data["classes_attended"] > data["total_classes"]))
+    invalid_attendance = int(invalid_sessions.sum())
     data.loc[invalid_sessions, ["classes_attended", "total_classes"]] = pd.NA
     data.loc[(data["attendance_pct"] < 0) | (data["attendance_pct"] > 100), "attendance_pct"] = pd.NA
 
     identity_cols = ["student_id", "student_name", "course", "semester", "subject"]
     missing_identity = int(data[identity_cols].isna().any(axis=1).sum())
     data = data.dropna(subset=identity_cols).copy()
-
     before_attendance_missing = int(data["attendance_pct"].isna().sum())
     can_calculate = data["total_classes"].gt(0) & data["classes_attended"].notna() & data["total_classes"].notna()
     calculated = data["classes_attended"] / data["total_classes"] * 100
@@ -72,7 +70,6 @@ def clean_dataset(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "D" if value >= 50 else "F"
     ).astype("string")
     data = data.sort_values(["student_id", "semester", "subject"]).reset_index(drop=True)
-
     report = {
         "initial_rows": initial_rows,
         "duplicate_rows_removed": duplicate_count,
