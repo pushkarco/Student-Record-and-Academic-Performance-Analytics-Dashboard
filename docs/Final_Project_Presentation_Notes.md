@@ -1,6 +1,6 @@
 # Final Project Presentation — Presenter Notes
 
-The assignment asks for a final project presentation but does not prescribe a slide count or format. The repository includes the complete 15-slide, GitHub-renderable deck at `presentation/Final_Project_Presentation.md`. A PowerPoint version is also provided as a separate downloadable file in this chat; the GitHub repository currently contains the Markdown deck, not the binary PPTX.
+The assignment asks for a final project presentation but does not prescribe a slide count or format. The repository contains both the editable 15-slide PowerPoint deck at `presentation/Unit5_Final_Project_Presentation.pptx` and a GitHub-renderable Markdown copy at `presentation/Final_Project_Presentation.md`.
 
 ## Presentation outline and speaker cues
 
