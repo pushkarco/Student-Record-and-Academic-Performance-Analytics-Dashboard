@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from src.analytics import calculate_grade,numpy_statistics,student_performance,subject_performance,grade_distribution,attendance_distribution,semester_performance,academic_support_students,dashboard_summary
 from src.data_loader import clean_dataset,load_dataset
+from src.student_records import StudentRecordManager
 from src.visualizations import subject_bar,grade_pie,semester_line,marks_histogram,subject_box,correlation_heatmap,grade_countplot
 
 class AnalyticsTests(unittest.TestCase):
@@ -49,5 +50,20 @@ class AnalyticsTests(unittest.TestCase):
     def test_csv_import(self):
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)/"data.csv";self.sample().to_csv(p,index=False);self.assertEqual(len(load_dataset(p)),3)
+    def test_student_master_add_search_update_delete(self):
+        with tempfile.TemporaryDirectory() as folder:
+            manager=StudentRecordManager(Path(folder)/"student_master.csv")
+            manager.add_student("S1","Asha","AI")
+            self.assertEqual(manager.search_student("S1")["student_name"],"Asha")
+            manager.update_student("S1",student_name="Asha Patil",course="Data Science")
+            self.assertEqual(manager.search_student("S1")["course"],"Data Science")
+            manager.delete_student("S1")
+            self.assertTrue(manager.list_students().empty)
+    def test_student_master_duplicate_and_missing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            manager=StudentRecordManager(Path(folder)/"student_master.csv")
+            manager.add_student("S1","Asha","AI")
+            with self.assertRaises(ValueError): manager.add_student("S1","Ravi","AI")
+            with self.assertRaises(KeyError): manager.search_student("S9")
 
 if __name__=="__main__": unittest.main()
