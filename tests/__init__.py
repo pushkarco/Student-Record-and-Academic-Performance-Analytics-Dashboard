@@ -1,0 +1,1 @@
+"""Automated analytics tests."""
