@@ -28,7 +28,16 @@ def numpy_statistics(series: pd.Series) -> dict:
 
 
 def student_performance(frame: pd.DataFrame) -> pd.DataFrame:
+    """Rank student-semester results."""
     return (frame.groupby(["student_id", "student_name", "course", "semester"], as_index=False)
+            .agg(average_marks=("marks", "mean"), attendance_pct=("attendance_pct", "mean"))
+            .assign(grade=lambda d: d["average_marks"].map(calculate_grade))
+            .sort_values("average_marks", ascending=False))
+
+
+def overall_student_performance(frame: pd.DataFrame) -> pd.DataFrame:
+    """Rank distinct students across all selected semesters."""
+    return (frame.groupby(["student_id", "student_name", "course"], as_index=False)
             .agg(average_marks=("marks", "mean"), attendance_pct=("attendance_pct", "mean"))
             .assign(grade=lambda d: d["average_marks"].map(calculate_grade))
             .sort_values("average_marks", ascending=False))
@@ -67,18 +76,21 @@ def academic_support_students(frame: pd.DataFrame, marks_threshold=50, attendanc
 
 
 def dashboard_summary(frame: pd.DataFrame) -> dict:
-    student_avgs = student_performance(frame)
+    """Summarize class KPIs and rank the highest overall student."""
+    student_avgs = overall_student_performance(frame)
     stats = numpy_statistics(frame["marks"])
     attendance_stats = numpy_statistics(frame["attendance_pct"])
+    semester_stats = semester_performance(frame)
     top = student_avgs.iloc[0] if not student_avgs.empty else None
-    best_semester = semester_performance(frame).sort_values("average_marks", ascending=False).iloc[0]
+    best_semester = (semester_stats.sort_values("average_marks", ascending=False).iloc[0]
+                     if not semester_stats.empty else None)
     return {
         "total_students": int(frame["student_id"].nunique()),
         "average_marks": stats["mean"],
         "highest_scorer": str(top["student_name"]) if top is not None else "—",
         "highest_scorer_average": float(top["average_marks"]) if top is not None else np.nan,
         "average_attendance": attendance_stats["mean"],
-        "best_semester": int(best_semester["semester"]),
-        "best_semester_average": float(best_semester["average_marks"]),
+        "best_semester": int(best_semester["semester"]) if best_semester is not None else 0,
+        "best_semester_average": float(best_semester["average_marks"]) if best_semester is not None else np.nan,
         "support_students": int(academic_support_students(frame)["student_id"].nunique()),
     }
