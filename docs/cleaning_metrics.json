@@ -1,12 +1,12 @@
 {
-  "initial_rows": 603,
-  "duplicate_rows_removed": 3,
+  "initial_rows": 152,
+  "duplicate_rows_removed": 2,
   "invalid_marks_set_missing": 3,
-  "missing_marks_imputed": 9,
+  "missing_marks_imputed": 7,
   "invalid_attendance_records": 0,
-  "missing_attendance_pct_before_recalculation": 6,
+  "missing_attendance_pct_before_recalculation": 3,
   "attendance_values_imputed_after_recalculation": 0,
   "records_missing_identity_removed": 0,
-  "final_rows": 600,
+  "final_rows": 150,
   "final_missing_values": 0
 }
