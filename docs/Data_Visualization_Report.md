@@ -1,6 +1,6 @@
 # Data Visualization Report
 
-The project uses Matplotlib and Seaborn. All seven chart types named in the assignment are implemented and exported as PNG files in `reports/charts/`; the Streamlit dashboard also regenerates them dynamically from the active filters.
+The project uses Matplotlib and Seaborn. All seven chart types named in the assignment are implemented. The prepared submission ZIP includes eight static PNG chart examples in `reports/charts/`. When cloning the GitHub repository, regenerate the static chart images by running `python -m scripts.export_charts`. The Streamlit dashboard independently regenerates them dynamically from active filters.
 
 | Chart | File | Analytical use |
 |---|---|---|
