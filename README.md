@@ -102,7 +102,7 @@ A student-semester result is flagged for academic support when its average marks
 
 ## Final Project Presentation
 
-The 15-slide presentation is included at `presentation/Unit5_Final_Project_Presentation.pptx`. Slide-by-slide presenter notes are in `docs/Final_Project_Presentation_Notes.md`.
+The complete 15-slide, GitHub-renderable presentation is included at `presentation/Final_Project_Presentation.md`. Presenter cues and the suggested live demo are in `docs/Final_Project_Presentation_Notes.md`.
 
 ## Final Project Presentation
 
